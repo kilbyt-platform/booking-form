@@ -1,6 +1,6 @@
 /* The booking form inside Telegram. What is typed goes back to the chat through Telegram itself; this page sends nothing anywhere.
    In the address: l language, h home, p price, r broker, s free times (seconds, with commas), b the time booked already, z hours from UTC, c country, o=1 when the number is known,
-   k the key of the customer when the page was opened from WhatsApp, Messenger or Instagram: then the answers go to the server this page came from. */
+   t the colour of the agency, k the key of the customer when the page was opened from WhatsApp, Messenger or Instagram: then the answers go to the server this page came from. */
 (() => {
   const TEXT = {
     ar: { dir: "rtl", tag: "ar-u-nu-latn", kind: "حجز معاينة", visit: "متى تحب أن تراها؟", tomorrow: "غداً", who: "بياناتك", name: "الاسم الكامل", phone: "رقم الهاتف", email: "البريد الإلكتروني (اختياري)", when: "أفضل وقت نتصل بك", w: { morning: "صباحاً", noon: "الظهر", evening: "مساءً", any: "أي وقت" }, send: "أكّد الحجز", sum: "مع {r}، {t}",
@@ -14,6 +14,7 @@
   const tg = window.Telegram && window.Telegram.WebApp, inside = !!(tg && tg.initDataUnsafe && tg.platform && tg.platform !== "unknown"), main = inside && tg.MainButton, ownNumber = q.get("o") === "1", key = /^[\w-]{22}$/.test(q.get("k") || "") ? q.get("k") : "";
   const part = (k, n) => (q.get(k) || "").slice(0, n), el = (tag, cls, ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
   root.lang = lang; root.dir = T.dir; document.title = T.kind; if ((tg && tg.colorScheme) === "dark") root.dataset.look = "night";
+  if (["cobalt", "graphite", "copper"].includes(q.get("t"))) root.dataset.colour = q.get("t");
   $("kind").textContent = T.kind; $("home").textContent = part("h", 120); $("price").textContent = part("p", 60); $("phonebox").hidden = ownNumber;
   for (const k of ["visit", "who", "name", "phone", "email", "when"]) $("l_" + k).textContent = T[k];
   $("send").textContent = T.send;
@@ -60,9 +61,9 @@
   $("f").onsubmit = e => { e.preventDefault(); send(); };
   if (tg) {
     tg.ready(); tg.expand();
-    const night = root.dataset.look === "night";
-    try { tg.setHeaderColor("#481125"); tg.setBackgroundColor(night ? "#1c1c1f" : "#ffffff"); } catch (e) {}
-    if (main && main.setParams) { try { main.setParams({ text: T.send, color: night ? "#f3bccd" : "#8a1f43", text_color: night ? "#2b0e18" : "#ffffff", is_visible: true, is_active: true }); main.onClick(send); $("send").hidden = true; } catch (e) {} }
+    const night = root.dataset.look === "night", ink = k => getComputedStyle(root).getPropertyValue(k).trim();
+    try { tg.setHeaderColor(ink("--deep")); tg.setBackgroundColor(night ? "#1c1c1f" : "#ffffff"); } catch (e) {}
+    if (main && main.setParams) { try { main.setParams({ text: T.send, color: ink("--act"), text_color: ink("--act-ink") === "#fff" ? "#ffffff" : ink("--act-ink"), is_visible: true, is_active: true }); main.onClick(send); $("send").hidden = true; } catch (e) {} }
   }
   summary();
 })();
