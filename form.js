@@ -61,8 +61,8 @@
   if (tg) {
     tg.ready(); tg.expand();
     const night = root.dataset.look === "night";
-    try { tg.setHeaderColor("#0f2a22"); tg.setBackgroundColor(night ? "#101a17" : "#ffffff"); } catch (e) {}
-    if (main && main.setParams) { try { main.setParams({ text: T.send, color: night ? "#d9ede2" : "#17372c", text_color: night ? "#10231b" : "#ffffff", is_visible: true, is_active: true }); main.onClick(send); $("send").hidden = true; } catch (e) {} }
+    try { tg.setHeaderColor("#481125"); tg.setBackgroundColor(night ? "#1c1c1f" : "#ffffff"); } catch (e) {}
+    if (main && main.setParams) { try { main.setParams({ text: T.send, color: night ? "#f3bccd" : "#8a1f43", text_color: night ? "#2b0e18" : "#ffffff", is_visible: true, is_active: true }); main.onClick(send); $("send").hidden = true; } catch (e) {} }
   }
   summary();
 })();

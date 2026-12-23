@@ -1,17 +1,17 @@
-/* The booking form that opens inside Telegram: the platform's tower at night above, a plain sheet below.
+/* The booking form that opens inside Telegram: the city in the late afternoon above, a plain sheet below.
    It stands alone, so that it can also lie on any web space together with form.js and the fonts folder. */
 @font-face { font-family:Plex; font-weight:400; font-display:swap; src:url(fonts/plex-arabic-400.woff2); unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF; }
 @font-face { font-family:Plex; font-weight:600; font-display:swap; src:url(fonts/plex-arabic-600.woff2); unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF; }
 @font-face { font-family:Plex; font-weight:400; font-display:swap; src:url(fonts/plex-latin-400.woff2); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122; }
 @font-face { font-family:Plex; font-weight:600; font-display:swap; src:url(fonts/plex-latin-600.woff2); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122; }
-:root { color-scheme:light; --page:#fff; --ink:#12201b; --muted:#5b6b64; --field:#f0f3f1; --line:#dde4e0; --thumb:#fff; --act:#17372c; --act-ink:#fff; --bad:#b3261e; --focus:#2f7d62; }
-:root[data-look=night] { color-scheme:dark; --page:#101a17; --ink:#eef1ee; --muted:#9fb0a8; --field:#1b2925; --line:#2c3d37; --thumb:#3a5148; --act:#d9ede2; --act-ink:#10231b; --bad:#ffa196; --focus:#8fd0b3; }
+:root { color-scheme:light; --page:#fff; --ink:#191919; --muted:#62626a; --field:#f4f4f2; --line:#e4e4e2; --thumb:#fff; --act:#8a1f43; --act-ink:#fff; --bad:#b3261e; --focus:#257de0; }
+:root[data-look=night] { color-scheme:dark; --page:#1c1c1f; --ink:#f0f0ee; --muted:#a9a9b0; --field:#29292d; --line:#3a3a3f; --thumb:#4b4b52; --act:#f3bccd; --act-ink:#2b0e18; --bad:#ffa196; --focus:#7db5f7; }
 * { box-sizing:border-box; min-width:0; } [hidden] { display:none !important; }
 body { margin:0; font:400 16px/1.5 Plex, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; background:var(--page); color:var(--ink); -webkit-tap-highlight-color:transparent; }
-header { position:relative; height:196px; overflow:hidden; color:#fff; background:linear-gradient(#0f2a22, #1f5241 58%, #c98f5a 128%); }
+header { position:relative; height:196px; overflow:hidden; color:#fff; background:linear-gradient(#481125, #8a1f43 58%, #f3a27a 128%); }
 #city { position:absolute; inset:0; width:100%; height:100%; } [dir=ltr] #city { transform:scaleX(-1); }
-.far { fill:#2a6350; } .near { fill:#0c211b; } .lit { fill:#ffd999; }
-header div { position:absolute; inset-inline:20px; top:26px; max-width:62%; } header p { margin:0; font-size:15px; color:#d5e6dd; }
+.far { fill:#a8486a; } .near { fill:#3a0c1c; } .lit { fill:#ffd999; }
+header div { position:absolute; inset-inline:20px; top:26px; max-width:62%; } header p { margin:0; font-size:15px; color:#f6dbe4; }
 h1 { font-size:29px; line-height:1.2; font-weight:600; margin:3px 0 4px; overflow-wrap:anywhere; unicode-bidi:plaintext; text-align:start; } [dir=rtl] h1 { text-align:right; }
 form { position:relative; max-width:560px; margin:-18px auto 0; padding:24px 20px 32px; background:var(--page); border-radius:18px 18px 0 0; }
 fieldset { border:0; padding:0; margin:0 0 18px; } legend { padding:0; margin:0 0 10px; font-size:18px; font-weight:600; }
@@ -26,7 +26,7 @@ input, select, button { font:inherit; color:inherit; } input[type=radio] { posit
 .row > span, .row > label { display:block; font-size:14px; line-height:1.4; color:var(--muted); } .row input { width:100%; height:32px; padding:0; border:0; background:none; outline:0; font-size:17px; border-radius:0; } [dir=rtl] .row > input { text-align:right; }
 .row:focus-within { box-shadow:inset 0 0 0 2px var(--focus); border-radius:14px; } .row.wrong { box-shadow:inset 0 0 0 2px var(--bad); border-radius:14px; }
 input::placeholder { color:var(--muted); opacity:.55; }
-.tel { display:flex; gap:10px; align-items:center; } .code { position:relative; flex:none; padding-right:15px; font-size:17px; } .code b { font-weight:400; } .code::after { content:""; position:absolute; right:1px; top:9px; width:6px; height:6px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); } #country { position:absolute; inset:-8px 0; width:100%; opacity:0; font-size:16px; cursor:pointer; color:#12201b; background:#fff; }
+.tel { display:flex; gap:10px; align-items:center; } .code { position:relative; flex:none; padding-right:15px; font-size:17px; } .code b { font-weight:400; } .code::after { content:""; position:absolute; right:1px; top:9px; width:6px; height:6px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); } #country { position:absolute; inset:-8px 0; width:100%; opacity:0; font-size:16px; cursor:pointer; color:#191919; background:#fff; }
 #when { display:flex; padding:3px; border-radius:12px; background:var(--field); } .seg { flex:1 1 auto; display:grid; place-items:center; min-height:42px; padding:0 4px; border-radius:9px; font-size:15px; cursor:pointer; white-space:nowrap; } .seg:has(:checked) { background:var(--thumb); font-weight:600; box-shadow:0 1px 3px #0b1f1833; }
 label:has(input[type=radio]:focus-visible) { outline:2px solid var(--focus); outline-offset:2px; }
 .err { color:var(--bad); font-size:14.5px; margin:7px 0 0; } .err:empty { display:none; }
