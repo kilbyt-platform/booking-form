@@ -1,16 +1,17 @@
 /* The booking form inside Telegram. What is typed goes back to the chat through Telegram itself; this page sends nothing anywhere.
-   In the address: l language, h home, p price, r broker, s free times (seconds, with commas), b the time booked already, z hours from UTC, c country, o=1 when the number is known. */
+   In the address: l language, h home, p price, r broker, s free times (seconds, with commas), b the time booked already, z hours from UTC, c country, o=1 when the number is known,
+   k the key of the customer when the page was opened from WhatsApp, Messenger or Instagram: then the answers go to the server this page came from. */
 (() => {
   const TEXT = {
     ar: { dir: "rtl", tag: "ar-u-nu-latn", kind: "حجز معاينة", visit: "متى تحب أن تراها؟", tomorrow: "غداً", who: "بياناتك", name: "الاسم الكامل", phone: "رقم الهاتف", email: "البريد الإلكتروني (اختياري)", when: "أفضل وقت نتصل بك", w: { morning: "صباحاً", noon: "الظهر", evening: "مساءً", any: "أي وقت" }, send: "أكّد الحجز", sum: "مع {r}، {t}",
-      e_visit: "اختر الساعة التي تناسبك.", e_name: "اكتب اسمك الكامل.", e_phone: "رقم الهاتف غير مكتمل.", e_email: "تحقّق من البريد الإلكتروني، أو اتركه فارغاً.", e_when: "اختر وقت الاتصال.", e_send: "افتح هذه الاستمارة من زرها في محادثة تيليغرام." },
+      e_visit: "اختر الساعة التي تناسبك.", e_name: "اكتب اسمك الكامل.", e_phone: "رقم الهاتف غير مكتمل.", e_email: "تحقّق من البريد الإلكتروني، أو اتركه فارغاً.", e_when: "اختر وقت الاتصال.", got: "وصلتنا استمارتك.", back: "يمكنك الآن العودة إلى المحادثة.", e_over: "انتهت صلاحية هذه الاستمارة. اطلب واحدة جديدة في المحادثة.", e_net: "لم تُرسل. تحقّق من الاتصال وأعد المحاولة.", e_send: "افتح هذه الاستمارة من زرها في محادثة تيليغرام." },
     en: { dir: "ltr", tag: "en-GB", kind: "Book a viewing", visit: "When would you like to see it?", tomorrow: "Tomorrow", who: "Your details", name: "Full name", phone: "Phone", email: "Email (optional)", when: "Best time to call you", w: { morning: "Morning", noon: "Afternoon", evening: "Evening", any: "Any" }, send: "Confirm viewing", sum: "With {r}, {t}",
-      e_visit: "Choose the hour that suits you.", e_name: "Please write your full name.", e_phone: "This phone number is not complete.", e_email: "Check the email address, or leave it empty.", e_when: "Choose when to call you.", e_send: "Open this form with its button in the Telegram chat." },
+      e_visit: "Choose the hour that suits you.", e_name: "Please write your full name.", e_phone: "This phone number is not complete.", e_email: "Check the email address, or leave it empty.", e_when: "Choose when to call you.", got: "We have your form.", back: "You can go back to the chat now.", e_over: "This form is no longer valid. Ask for a new one in the chat.", e_net: "It was not sent. Check your connection and try again.", e_send: "Open this form with its button in the Telegram chat." },
     fr: { dir: "ltr", tag: "fr-FR", kind: "Réserver une visite", visit: "Quand souhaitez-vous le voir ?", tomorrow: "Demain", who: "Vos coordonnées", name: "Nom complet", phone: "Téléphone", email: "E-mail (facultatif)", when: "Quand vous appeler ?", w: { morning: "Matin", noon: "Après-midi", evening: "Soir", any: "Peu importe" }, send: "Confirmer la visite", sum: "Avec {r}, {t}",
-      e_visit: "Choisissez l'heure qui vous convient.", e_name: "Écrivez votre nom complet.", e_phone: "Ce numéro n'est pas complet.", e_email: "Vérifiez l'adresse e-mail, ou laissez vide.", e_when: "Choisissez quand vous appeler.", e_send: "Ouvrez cette fiche avec son bouton dans Telegram." } };
+      e_visit: "Choisissez l'heure qui vous convient.", e_name: "Écrivez votre nom complet.", e_phone: "Ce numéro n'est pas complet.", e_email: "Vérifiez l'adresse e-mail, ou laissez vide.", e_when: "Choisissez quand vous appeler.", got: "Nous avons reçu votre fiche.", back: "Vous pouvez revenir à la conversation.", e_over: "Cette fiche n'est plus valable. Demandez-en une nouvelle dans la conversation.", e_net: "Envoi impossible. Vérifiez la connexion et réessayez.", e_send: "Ouvrez cette fiche avec son bouton dans Telegram." } };
   const CODES = { AE: 971, SA: 966, QA: 974, KW: 965, BH: 973, OM: 968, EG: 20, JO: 962, LB: 961, IQ: 964, SY: 963, PS: 970, YE: 967, SD: 249, LY: 218, TN: 216, DZ: 213, MA: 212, TR: 90, IR: 98, IN: 91, PK: 92, BD: 880, LK: 94, PH: 63, CN: 86, RU: 7, UA: 380, GB: 44, IE: 353, FR: 33, DE: 49, IT: 39, ES: 34, PT: 351, NL: 31, BE: 32, CH: 41, AT: 43, SE: 46, NO: 47, DK: 45, PL: 48, GR: 30, US: 1, CA: 1, AU: 61, ZA: 27, NG: 234, KE: 254 };
   const q = new URLSearchParams(location.search), lang = TEXT[q.get("l")] ? q.get("l") : "ar", T = TEXT[lang], $ = id => document.getElementById(id), root = document.documentElement;
-  const tg = window.Telegram && window.Telegram.WebApp, inside = !!(tg && tg.initDataUnsafe && tg.platform && tg.platform !== "unknown"), main = inside && tg.MainButton, ownNumber = q.get("o") === "1";
+  const tg = window.Telegram && window.Telegram.WebApp, inside = !!(tg && tg.initDataUnsafe && tg.platform && tg.platform !== "unknown"), main = inside && tg.MainButton, ownNumber = q.get("o") === "1", key = /^[\w-]{22}$/.test(q.get("k") || "") ? q.get("k") : "";
   const part = (k, n) => (q.get(k) || "").slice(0, n), el = (tag, cls, ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
   root.lang = lang; root.dir = T.dir; document.title = T.kind; if ((tg && tg.colorScheme) === "dark") root.dataset.look = "night";
   $("kind").textContent = T.kind; $("home").textContent = part("h", 120); $("price").textContent = part("p", 60); $("phonebox").hidden = ownNumber;
@@ -47,9 +48,14 @@
     say("who", wrong.length ? T["e_" + wrong[0]] : ""); say("visit", times.length && !visit ? T.e_visit : ""); say("when", when ? "" : T.e_when); say("send");
     const first = times.length && !visit ? "l_visit" : wrong.length ? wrong[0] : when ? "" : "l_when";
     if (first) { try { tg.HapticFeedback.notificationOccurred("error"); } catch (e) {} if (wrong[0] === first) $(first).focus(); $(first).scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    if (!inside) return say("send", T.e_send);
+    if (!inside && !key) return say("send", T.e_send);
     $("send").disabled = true;
-    tg.sendData(new URLSearchParams({ ...(visit ? { visit } : {}), when: when.value, ...(ownNumber ? {} : { phone }), ...(email ? { email } : {}), name }).toString());
+    const answers = new URLSearchParams({ ...(visit ? { visit } : {}), when: when.value, ...(ownNumber ? {} : { phone }), ...(email ? { email } : {}), name }).toString();
+    if (!key) return tg.sendData(answers);
+    fetch("h/" + key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "form", value: answers }) })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(got => { const said = (got.said || []).join("\n\n") || T.got; $("f").replaceChildren(...said.split("\n").map((x, i) => el(i ? "p" : "h2", "", x)), el("p", "back", T.back)); $("f").classList.add("done"); scrollTo(0, 0); })
+      .catch(code => { $("send").disabled = false; say("send", code === 400 || code === 404 ? T.e_over : T.e_net); });
   };
   $("f").onsubmit = e => { e.preventDefault(); send(); };
   if (tg) {

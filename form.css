@@ -32,3 +32,4 @@ label:has(input[type=radio]:focus-visible) { outline:2px solid var(--focus); out
 .err { color:var(--bad); font-size:14.5px; margin:7px 0 0; } .err:empty { display:none; }
 #sum { margin:4px 0 14px; color:var(--muted); font-size:15px; } #sum:empty { display:none; }
 button { width:100%; min-height:52px; border:0; border-radius:14px; font-size:17px; font-weight:600; background:var(--act); color:var(--act-ink); cursor:pointer; } button:disabled { opacity:.6; } button:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+.done h2 { font-size:22px; line-height:1.35; margin:6px 0 12px; } .done p { margin:0; padding:9px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; } .done .back { color:var(--muted); }
