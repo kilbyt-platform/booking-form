@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>استمارة الحجز</title>
+<link rel="stylesheet" href="form.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<main>
+<header><p id="kind"></p><h1 id="home"></h1><p id="time"></p></header>
+<form id="f" novalidate>
+<fieldset id="visitbox" hidden><legend id="l_visit"></legend><div id="visit" class="picks"></div><p class="err" id="e_visit" role="alert"></p></fieldset>
+<label for="name" id="l_name"></label>
+<input id="name" name="name" autocomplete="name" maxlength="60" dir="auto" aria-describedby="e_name">
+<p class="err" id="e_name" role="alert"></p>
+<div id="phonebox">
+<label for="phone" id="l_phone"></label>
+<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" dir="ltr" placeholder="+971 50 123 4567" aria-describedby="e_phone">
+<p class="err" id="e_phone" role="alert"></p>
+</div>
+<fieldset><legend id="l_when"></legend><div id="when" class="picks"></div><p class="err" id="e_when" role="alert"></p></fieldset>
+<button type="submit" id="send"></button>
+<p class="err" id="e_send" role="alert"></p>
+<p id="note"></p>
+</form>
+</main>
+<script src="form.js"></script>
+</body>
+</html>
