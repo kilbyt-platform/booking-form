@@ -2,32 +2,39 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>استمارة الحجز</title>
-<link rel="stylesheet" href="form.css">
+<title>حجز معاينة</title>
+<link rel="stylesheet" href="form.css?d76206dd">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-<main>
-<header><p id="kind"></p><h1 id="home"></h1><p id="time"></p></header>
+<header>
+<svg id="city" viewBox="0 0 390 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g class="far"><path d="M0 210V150h22v-18h16v18h14v-46h20v60h18v-28h26v34h20v-62l9-14 9 14v74h22v-44h24v26h18v-52h18v66h16v-30h22v18h20v-40h22v52h18v-24h16v20h16v-36h24v82z"/></g>
+<g class="near"><path d="M14 210V96l17-20 17 20v114zM54 210v-82h30v82zM92 210V62l3-34 3 34 13 12v136zM118 210v-64h26v64z"/></g>
+<g class="lit"><path d="M21 104h5v7h-5zm10 0h5v7h-5zm0 14h5v7h-5zm-10 28h5v7h-5zm19-14h5v7h-5zm0 42h5v7h-5zM60 136h6v6h-6zm12 0h6v6h-6zm-12 24h6v6h-6zm12 12h6v6h-6zM97 82h4v8h-4zm7 16h4v8h-4zm-7 16h4v8h-4zm7 32h4v8h-4zm-7 16h4v8h-4zM124 154h5v6h-5zm10 12h5v6h-5z"/></g>
+</svg>
+<div><p id="kind"></p><h1 id="home"></h1><p id="price"></p></div>
+</header>
 <form id="f" novalidate>
-<fieldset id="visitbox" hidden><legend id="l_visit"></legend><div id="visit" class="picks"></div><p class="err" id="e_visit" role="alert"></p></fieldset>
-<label for="name" id="l_name"></label>
-<input id="name" name="name" autocomplete="name" maxlength="60" dir="auto" aria-describedby="e_name">
-<p class="err" id="e_name" role="alert"></p>
-<div id="phonebox">
-<label for="phone" id="l_phone"></label>
-<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" dir="ltr" placeholder="+971 50 123 4567" aria-describedby="e_phone">
-<p class="err" id="e_phone" role="alert"></p>
+<fieldset id="visitbox"><legend id="l_visit"></legend>
+<div id="days" role="radiogroup" aria-labelledby="l_visit"></div>
+<div id="hours"></div>
+<p class="err" id="e_visit" role="alert"></p></fieldset>
+<fieldset><legend id="l_who"></legend>
+<div class="sheet">
+<label class="row"><span id="l_name"></span><input id="name" name="name" autocomplete="name" maxlength="60" dir="auto"></label>
+<div class="row" id="phonebox"><label for="phone" id="l_phone"></label><div class="tel" dir="ltr"><span class="code"><b id="code"></b><select id="country"></select></span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24"></div></div>
+<label class="row"><span id="l_email"></span><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr"></label>
 </div>
-<fieldset><legend id="l_when"></legend><div id="when" class="picks"></div><p class="err" id="e_when" role="alert"></p></fieldset>
+<p class="err" id="e_who" role="alert"></p></fieldset>
+<fieldset><legend id="l_when"></legend><div id="when"></div><p class="err" id="e_when" role="alert"></p></fieldset>
+<p id="sum" aria-live="polite"></p>
 <button type="submit" id="send"></button>
 <p class="err" id="e_send" role="alert"></p>
-<p id="note"></p>
 </form>
-</main>
-<script src="form.js"></script>
+<script src="form.js?d76206dd"></script>
 </body>
 </html>
