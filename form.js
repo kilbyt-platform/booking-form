@@ -37,7 +37,7 @@
   const flag = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
   ($("country").onchange = () => { $("code").textContent = `${flag($("country").value)} +${CODES[$("country").value]}`; })();
   $("country").setAttribute("aria-label", T.phone);
-  for (const [k, v] of Object.entries(T.w)) $("when").append(el("label", "seg", radio("when", k, false, () => { tick(); say("when"); }), v));
+  for (const [k, v] of Object.entries(T.w)) $("when").append(el("label", "seg", radio("when", k, k === "any", () => { tick(); say("when"); }), v));
   const latin = s => s.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6f0);
   const number = () => { let n = latin($("phone").value).replace(/[^\d+]/g, ""); if (n.startsWith("00")) n = "+" + n.slice(2); return n.startsWith("+") ? n : "+" + CODES[$("country").value] + n.replace(/^0+/, ""); };
   function say(id, why = "") { $("e_" + id).textContent = why; }
@@ -46,7 +46,7 @@
     const name = $("name").value.trim().replace(/\s+/g, " "), email = latin($("email").value.trim()), phone = number(), when = document.querySelector("[name=when]:checked");
     const wrong = [["name", !/^\p{L}[^\d_:/@#?؟!<>]{1,58}$/u.test(name)], ["phone", !ownNumber && !/^\+\d{9,15}$/.test(phone)], ["email", email && !/^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:]{2,}$/.test(email)]].filter(x => x[1]).map(x => x[0]);
     for (const k of ["name", "phone", "email"]) $(k).closest(".row").classList.toggle("wrong", wrong.includes(k));
-    say("who", wrong.length ? T["e_" + wrong[0]] : ""); say("visit", times.length && !visit ? T.e_visit : ""); say("when", when ? "" : T.e_when); say("send");
+    say("who", wrong.length ? wrong.map(k => T["e_" + k]).join(" ") : ""); say("visit", times.length && !visit ? T.e_visit : ""); say("when", when ? "" : T.e_when); say("send");
     const first = times.length && !visit ? "l_visit" : wrong.length ? wrong[0] : when ? "" : "l_when";
     if (first) { try { tg.HapticFeedback.notificationOccurred("error"); } catch (e) {} if (wrong[0] === first) $(first).focus(); $(first).scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (!inside && !key) return say("send", T.e_send);
